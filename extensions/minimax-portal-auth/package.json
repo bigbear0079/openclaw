@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/minimax-portal-auth",
+  "name": "@eryuanclaw/minimax-portal-auth",
   "version": "2026.2.25",
   "private": true,
-  "description": "OpenClaw MiniMax Portal OAuth provider plugin",
+  "description": "EryuanClaw MiniMax Portal OAuth provider plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

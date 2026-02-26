@@ -1,9 +1,9 @@
 {
-  "name": "@openclaw/discord",
+  "name": "@eryuanclaw/discord",
   "version": "2026.2.25",
-  "description": "OpenClaw Discord channel plugin",
+  "description": "EryuanClaw Discord channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

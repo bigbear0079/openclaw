@@ -1,6 +1,10 @@
 import type { TranslationMap } from "../lib/types.ts";
 
 export const pt_BR: TranslationMap = {
+  brand: {
+    title: "EryuanCLAW",
+    subtitle: "Painel do Assistente",
+  },
   common: {
     version: "Versão",
     health: "Saúde",
@@ -48,7 +52,7 @@ export const pt_BR: TranslationMap = {
     skills: "Gerenciar disponibilidade de habilidades e injeção de chaves de API.",
     nodes: "Dispositivos pareados, capacidades e exposição de comandos.",
     chat: "Sessão de chat direta com o gateway para intervenções rápidas.",
-    config: "Editar ~/.openclaw/openclaw.json com segurança.",
+    config: "Editar ~/.eryuanclaw/eryuanclaw.json com segurança.",
     debug: "Snapshots do gateway, eventos e chamadas RPC manuais.",
     logs: "Acompanhamento ao vivo dos logs de arquivo do gateway.",
   },
@@ -63,6 +67,7 @@ export const pt_BR: TranslationMap = {
       language: "Idioma",
       connectHint: "Clique em Conectar para aplicar as alterações de conexão.",
       trustedProxy: "Autenticado por proxy confiável.",
+      passwordPlaceholder: "senha do sistema ou compartilhada",
     },
     snapshot: {
       title: "Snapshot",
@@ -97,15 +102,27 @@ export const pt_BR: TranslationMap = {
         "Este gateway requer autenticação. Adicione um token ou senha e clique em Conectar.",
       failed:
         "Falha na autenticação. Recopie uma URL com token usando {command}, ou atualize o token e clique em Conectar.",
+      tokenizedUrlHint: "obter URL de login com token",
+      setTokenHint: "gerar e definir token de acesso",
     },
     pairing: {
       hint: "Este dispositivo precisa de aprovação de pareamento do host do gateway.",
       mobileHint:
-        "No celular? Copie a URL completa (incluindo #token=...) executando openclaw dashboard --no-open no desktop.",
+        "No celular? Copie a URL completa (incluindo #token=...) executando eryuanclaw dashboard --no-open no desktop.",
     },
     insecure: {
       hint: "Esta página é HTTP, então o navegador bloqueia a identidade do dispositivo. Use HTTPS (Tailscale Serve) ou abra {url} no host do gateway.",
       stayHttp: "Se você precisar permanecer em HTTP, defina {config} (apenas token).",
+    },
+    links: {
+      devicePairing: "Docs: Pareamento de dispositivo",
+      devicePairingTitle: "Documentação de pareamento (abre em nova aba)",
+      controlUiAuth: "Docs: Autenticação da interface",
+      controlUiAuthTitle: "Documentação de autenticação da interface (abre em nova aba)",
+      tailscaleServe: "Docs: Tailscale Serve",
+      tailscaleServeTitle: "Documentação do Tailscale Serve (abre em nova aba)",
+      insecureHttp: "Docs: HTTP inseguro",
+      insecureHttpTitle: "Documentação de HTTP inseguro (abre em nova aba)",
     },
   },
   chat: {
@@ -114,6 +131,53 @@ export const pt_BR: TranslationMap = {
     thinkingToggle: "Alternar saída de pensamento/trabalho do assistente",
     focusToggle: "Alternar modo de foco (ocultar barra lateral + cabeçalho da página)",
     onboardingDisabled: "Desativado durante a integração",
+    loading: "Carregando chat…",
+    focusExit: "Sair do modo foco",
+    newMessages: "Novas mensagens",
+    stop: "Parar",
+    newSession: "Nova sessão",
+    send: "Enviar",
+    queueAction: "Enfileirar",
+    historyNotice: "Mostrando as últimas {limit} mensagens ({hidden} ocultas).",
+    compose: {
+      label: "Mensagem",
+      placeholder: "Mensagem (↩ para enviar, Shift+↩ para quebrar linha, cole imagens)",
+      placeholderWithImages: "Adicione uma mensagem ou cole mais imagens...",
+      disconnected: "Conecte ao gateway para começar a conversar…",
+    },
+    queue: {
+      title: "Fila ({count})",
+      image: "Imagem ({count})",
+      remove: "Remover mensagem da fila",
+    },
+    attachment: {
+      remove: "Remover anexo",
+    },
+    compaction: {
+      active: "Compactando contexto...",
+      complete: "Contexto compactado",
+      divider: "Compactação",
+    },
+    fallback: {
+      activeLabel: "Fallback ativo",
+      cleared: "Fallback limpo",
+      selected: "Selecionado",
+      active: "Ativo",
+      previous: "Fallback anterior",
+      reason: "Motivo",
+      attempts: "Tentativas",
+    },
+    empty: {
+      title: "Olá, eu sou o EryuanCLAW 👋",
+      subtitle:
+        "Posso ajudar com escrita, resumos, perguntas e respostas e apoio em código. Basta dizer o que você precisa.",
+      tip1: "Comece com linguagem natural — sem template de prompt.",
+      tip2: "Sem saber por onde começar? Tente “me ajude a dividir esta tarefa”.",
+      tip3: "Você pode colar imagens e eu uso isso como contexto.",
+      promptPlan: "Me ajude a planejar meu trabalho de hoje",
+      promptExplain: "Explique este erro de forma simples",
+      promptWrite: "Escreva uma resposta profissional e objetiva",
+    },
   },
   languages: {
     en: "English",

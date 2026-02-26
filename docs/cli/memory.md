@@ -1,12 +1,12 @@
 ---
-summary: "CLI reference for `openclaw memory` (status/index/search)"
+summary: "CLI reference for `eryuanclaw memory` (status/index/search)"
 read_when:
   - You want to index or search semantic memory
   - You’re debugging memory availability or indexing
 title: "memory"
 ---
 
-# `openclaw memory`
+# `eryuanclaw memory`
 
 Manage semantic memory indexing and search.
 Provided by the active memory plugin (default: `memory-core`; set `plugins.slots.memory = "none"` to disable).
@@ -19,16 +19,16 @@ Related:
 ## Examples
 
 ```bash
-openclaw memory status
-openclaw memory status --deep
-openclaw memory status --deep --index
-openclaw memory status --deep --index --verbose
-openclaw memory index
-openclaw memory index --verbose
-openclaw memory search "release checklist"
-openclaw memory search --query "release checklist"
-openclaw memory status --agent main
-openclaw memory index --agent main --verbose
+eryuanclaw memory status
+eryuanclaw memory status --deep
+eryuanclaw memory status --deep --index
+eryuanclaw memory status --deep --index --verbose
+eryuanclaw memory index
+eryuanclaw memory index --verbose
+eryuanclaw memory search "release checklist"
+eryuanclaw memory search --query "release checklist"
+eryuanclaw memory status --agent main
+eryuanclaw memory index --agent main --verbose
 ```
 
 ## Options

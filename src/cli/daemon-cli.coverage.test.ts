@@ -97,15 +97,15 @@ describe("daemon-cli coverage", () => {
 
   beforeEach(() => {
     envSnapshot = captureEnv([
-      "OPENCLAW_STATE_DIR",
-      "OPENCLAW_CONFIG_PATH",
-      "OPENCLAW_GATEWAY_PORT",
-      "OPENCLAW_PROFILE",
+      "ERYUANCLAW_STATE_DIR",
+      "ERYUANCLAW_CONFIG_PATH",
+      "ERYUANCLAW_GATEWAY_PORT",
+      "ERYUANCLAW_PROFILE",
     ]);
-    process.env.OPENCLAW_STATE_DIR = "/tmp/openclaw-cli-state";
-    process.env.OPENCLAW_CONFIG_PATH = "/tmp/openclaw-cli-state/openclaw.json";
-    delete process.env.OPENCLAW_GATEWAY_PORT;
-    delete process.env.OPENCLAW_PROFILE;
+    process.env.ERYUANCLAW_STATE_DIR = "/tmp/eryuanclaw-cli-state";
+    process.env.ERYUANCLAW_CONFIG_PATH = "/tmp/eryuanclaw-cli-state/eryuanclaw.json";
+    delete process.env.ERYUANCLAW_GATEWAY_PORT;
+    delete process.env.ERYUANCLAW_PROFILE;
     serviceReadCommand.mockResolvedValue(null);
   });
 
@@ -133,12 +133,12 @@ describe("daemon-cli coverage", () => {
     serviceReadCommand.mockResolvedValueOnce({
       programArguments: ["/bin/node", "cli", "gateway", "--port", "19001"],
       environment: {
-        OPENCLAW_PROFILE: "dev",
-        OPENCLAW_STATE_DIR: "/tmp/openclaw-daemon-state",
-        OPENCLAW_CONFIG_PATH: "/tmp/openclaw-daemon-state/openclaw.json",
-        OPENCLAW_GATEWAY_PORT: "19001",
+        ERYUANCLAW_PROFILE: "dev",
+        ERYUANCLAW_STATE_DIR: "/tmp/eryuanclaw-daemon-state",
+        ERYUANCLAW_CONFIG_PATH: "/tmp/eryuanclaw-daemon-state/eryuanclaw.json",
+        ERYUANCLAW_GATEWAY_PORT: "19001",
       },
-      sourcePath: "/tmp/ai.openclaw.gateway.plist",
+      sourcePath: "/tmp/ai.eryuanclaw.gateway.plist",
     });
 
     await runDaemonCommand(["daemon", "status", "--json"]);

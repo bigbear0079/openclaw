@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/copilot-proxy",
+  "name": "@eryuanclaw/copilot-proxy",
   "version": "2026.2.25",
   "private": true,
-  "description": "OpenClaw Copilot Proxy provider plugin",
+  "description": "EryuanClaw Copilot Proxy provider plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

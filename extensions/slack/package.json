@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/slack",
+  "name": "@eryuanclaw/slack",
   "version": "2026.2.25",
   "private": true,
-  "description": "OpenClaw Slack channel plugin",
+  "description": "EryuanClaw Slack channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/signal",
+  "name": "@eryuanclaw/signal",
   "version": "2026.2.25",
   "private": true,
-  "description": "OpenClaw Signal channel plugin",
+  "description": "EryuanClaw Signal channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

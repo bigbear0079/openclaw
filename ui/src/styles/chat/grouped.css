@@ -1,165 +1,185 @@
 /* =============================================
-   GROUPED CHAT LAYOUT (Slack-style)
+   GROUPED MESSAGE LAYOUT
    ============================================= */
 
-/* Chat Group Layout - default (assistant/other on left) */
 .chat-group {
   display: flex;
+  align-items: flex-end;
   gap: 12px;
-  align-items: flex-start;
-  margin-bottom: 16px;
-  margin-left: 4px;
-  margin-right: 16px;
+  margin: 0 4px 16px;
 }
 
-/* User messages on right */
 .chat-group.user {
   flex-direction: row-reverse;
-  justify-content: flex-start;
 }
 
 .chat-group-messages {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  max-width: min(900px, calc(100% - 60px));
+  gap: 8px;
+  max-width: min(900px, calc(100% - 64px));
 }
 
-/* User messages align content right */
 .chat-group.user .chat-group-messages {
   align-items: flex-end;
+}
+
+.chat-group-footer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: -1px;
+  padding: 0 2px;
 }
 
 .chat-group.user .chat-group-footer {
   justify-content: flex-end;
 }
 
-/* Footer at bottom of message group (role + time) */
-.chat-group-footer {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  margin-top: 6px;
-}
-
 .chat-sender-name {
-  font-weight: 500;
-  font-size: 12px;
-  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--muted) 86%, var(--text) 14%);
 }
 
 .chat-group-timestamp {
   font-size: 11px;
-  color: var(--muted);
-  opacity: 0.7;
+  color: color-mix(in srgb, var(--muted) 92%, transparent);
 }
 
-/* Chat divider (e.g., compaction marker) */
 .chat-divider {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 18px 8px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10px;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  user-select: none;
+  color: var(--muted);
 }
 
 .chat-divider__line {
   flex: 1 1 0;
   height: 1px;
-  background: var(--border);
-  opacity: 0.9;
+  background: color-mix(in srgb, var(--accent) 18%, var(--border));
 }
 
 .chat-divider__label {
-  padding: 2px 10px;
-  border: 1px solid var(--border);
+  padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
 }
 
-/* Avatar Styles */
 .chat-avatar {
   width: 40px;
   height: 40px;
-  border-radius: 8px;
-  background: var(--panel-strong);
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--border));
+  background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+  color: color-mix(in srgb, var(--text) 70%, var(--muted) 30%);
   display: grid;
   place-items: center;
+  font-family: var(--font-display);
   font-weight: 600;
   font-size: 14px;
   flex-shrink: 0;
-  align-self: flex-end; /* Align with last message in group */
-  margin-bottom: 4px; /* Optical alignment */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.14);
 }
 
 .chat-avatar.user {
-  background: var(--accent-subtle);
-  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 44%, var(--border));
+  background: color-mix(in srgb, var(--accent) 20%, var(--bg-elevated));
+  color: color-mix(in srgb, var(--accent) 85%, #fff 15%);
 }
 
 .chat-avatar.assistant {
-  background: var(--secondary);
-  color: var(--muted);
+  border-color: color-mix(in srgb, var(--accent-2) 20%, var(--border));
+  background: color-mix(in srgb, var(--accent-2) 12%, var(--bg-elevated));
 }
 
-.chat-avatar.other {
-  background: var(--secondary);
-  color: var(--muted);
-}
-
+.chat-avatar.other,
 .chat-avatar.tool {
-  background: var(--secondary);
-  color: var(--muted);
+  border-color: color-mix(in srgb, var(--accent-2) 10%, var(--border));
 }
 
-/* Image avatar support */
 img.chat-avatar {
   display: block;
   object-fit: cover;
   object-position: center;
 }
 
-/* Minimal Bubble Design - dynamic width based on content */
 .chat-bubble {
   position: relative;
   display: inline-block;
-  border: 1px solid transparent;
-  background: var(--card);
-  border-radius: var(--radius-lg);
-  padding: 10px 14px;
-  box-shadow: none;
-  transition:
-    background 150ms ease-out,
-    border-color 150ms ease-out;
   max-width: 100%;
-  word-wrap: break-word;
+  border-radius: 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, var(--border));
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--bg-elevated) 88%, transparent),
+    color-mix(in srgb, var(--bg) 80%, transparent)
+  );
+  padding: 11px 14px;
+  box-shadow:
+    0 12px 20px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent);
+  transition:
+    transform var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+:root[data-theme="light"] .chat-bubble {
+  box-shadow:
+    0 8px 18px rgba(15, 23, 42, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.chat-bubble:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--accent) 28%, var(--border));
 }
 
 .chat-bubble.has-copy {
-  padding-right: 36px;
+  padding-right: 40px;
 }
 
 .chat-copy-btn {
   position: absolute;
-  top: 6px;
+  top: 7px;
   right: 8px;
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--muted);
-  border-radius: var(--radius-md);
-  padding: 4px 6px;
-  font-size: 14px;
-  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+  background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+  color: color-mix(in srgb, var(--muted) 88%, var(--text) 12%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   opacity: 0;
   pointer-events: none;
   transition:
-    opacity 120ms ease-out,
-    background 120ms ease-out;
+    opacity var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    background var(--duration-fast) var(--ease-out);
+}
+
+.chat-bubble:hover .chat-copy-btn {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.chat-copy-btn:hover {
+  color: var(--text-strong);
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg-elevated));
 }
 
 .chat-copy-btn__icon {
@@ -174,7 +194,7 @@ img.chat-avatar {
   height: 14px;
   stroke: currentColor;
   fill: none;
-  stroke-width: 1.5px;
+  stroke-width: 1.55px;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -184,11 +204,24 @@ img.chat-avatar {
   position: absolute;
   top: 0;
   left: 0;
-  transition: opacity 150ms ease;
+  transition: opacity var(--duration-fast) var(--ease-out);
 }
 
 .chat-copy-btn__icon-check {
   opacity: 0;
+}
+
+.chat-copy-btn[data-copying="1"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chat-copy-btn[data-copied="1"] {
+  opacity: 1;
+  pointer-events: auto;
+  border-color: color-mix(in srgb, var(--ok) 46%, var(--border));
+  background: color-mix(in srgb, var(--ok) 17%, var(--bg-elevated));
+  color: var(--ok);
 }
 
 .chat-copy-btn[data-copied="1"] .chat-copy-btn__icon-copy {
@@ -199,40 +232,18 @@ img.chat-avatar {
   opacity: 1;
 }
 
-.chat-bubble:hover .chat-copy-btn {
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.chat-copy-btn:hover {
-  background: var(--bg-hover);
-}
-
-.chat-copy-btn[data-copying="1"] {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .chat-copy-btn[data-error="1"] {
   opacity: 1;
   pointer-events: auto;
-  border-color: var(--danger-subtle);
-  background: var(--danger-subtle);
+  border-color: color-mix(in srgb, var(--danger) 44%, var(--border));
+  background: color-mix(in srgb, var(--danger) 14%, var(--bg-elevated));
   color: var(--danger);
-}
-
-.chat-copy-btn[data-copied="1"] {
-  opacity: 1;
-  pointer-events: auto;
-  border-color: var(--ok-subtle);
-  background: var(--ok-subtle);
-  color: var(--ok);
 }
 
 .chat-copy-btn:focus-visible {
   opacity: 1;
   pointer-events: auto;
-  outline: 2px solid var(--accent);
+  outline: 2px solid color-mix(in srgb, var(--accent) 62%, transparent);
   outline-offset: 2px;
 }
 
@@ -243,52 +254,48 @@ img.chat-avatar {
   }
 }
 
-/* Light mode: restore borders */
-:root[data-theme="light"] .chat-bubble {
-  border-color: var(--border);
-  box-shadow: inset 0 1px 0 var(--card-highlight);
-}
-
-.chat-bubble:hover {
-  background: var(--bg-hover);
-}
-
-/* User bubbles have different styling */
 .chat-group.user .chat-bubble {
-  background: var(--accent-subtle);
-  border-color: transparent;
+  border-color: color-mix(in srgb, var(--accent) 34%, var(--border));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 22%, var(--bg-elevated)),
+    color-mix(in srgb, var(--accent) 10%, var(--bg-elevated))
+  );
 }
 
 :root[data-theme="light"] .chat-group.user .chat-bubble {
-  border-color: rgba(234, 88, 12, 0.2);
-  background: rgba(251, 146, 60, 0.12);
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--accent) 13%, #fff),
+    color-mix(in srgb, var(--accent) 6%, #fff)
+  );
 }
 
-.chat-group.user .chat-bubble:hover {
-  background: rgba(255, 77, 77, 0.15);
-}
-
-/* Streaming animation */
 .chat-bubble.streaming {
-  animation: pulsing-border 1.5s ease-out infinite;
+  border-color: color-mix(in srgb, var(--accent) 62%, var(--border));
+  animation: chat-bubble-stream 1.7s ease-in-out infinite;
 }
 
-@keyframes pulsing-border {
+.chat-bubble.fade-in {
+  animation: chat-bubble-fade 220ms var(--ease-out);
+}
+
+@keyframes chat-bubble-stream {
   0%,
   100% {
-    border-color: var(--border);
+    box-shadow:
+      0 12px 20px rgba(0, 0, 0, 0.14),
+      inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent);
   }
   50% {
-    border-color: var(--accent);
+    box-shadow:
+      0 14px 24px color-mix(in srgb, var(--accent) 22%, transparent),
+      inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
   }
 }
 
-/* Fade-in animation for new messages */
-.chat-bubble.fade-in {
-  animation: fade-in 200ms ease-out;
-}
-
-@keyframes fade-in {
+@keyframes chat-bubble-fade {
   from {
     opacity: 0;
     transform: translateY(4px);
@@ -296,5 +303,44 @@ img.chat-avatar {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .chat-group {
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+
+  .chat-group-messages {
+    max-width: calc(100% - 52px);
+  }
+
+  .chat-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    font-size: 13px;
+  }
+
+  .chat-bubble {
+    border-radius: 14px;
+    padding: 10px 12px;
+  }
+
+  .chat-bubble.has-copy {
+    padding-right: 36px;
+  }
+
+  .chat-copy-btn {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-bubble.fade-in,
+  .chat-bubble.streaming {
+    animation: none;
   }
 }

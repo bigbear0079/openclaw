@@ -1,6 +1,10 @@
 import type { TranslationMap } from "../lib/types.ts";
 
 export const zh_TW: TranslationMap = {
+  brand: {
+    title: "二元CLAW",
+    subtitle: "智慧助手控制台",
+  },
   common: {
     version: "版本",
     health: "健康狀況",
@@ -48,7 +52,7 @@ export const zh_TW: TranslationMap = {
     skills: "管理技能可用性和 API 密鑰注入。",
     nodes: "配對設備、功能和命令公開。",
     chat: "用於快速干預的直接網關聊天會話。",
-    config: "安全地編輯 ~/.openclaw/openclaw.json。",
+    config: "安全地編輯 ~/.eryuanclaw/eryuanclaw.json。",
     debug: "網關快照、事件和手動 RPC 調用。",
     logs: "網關文件日志的實時追蹤。",
   },
@@ -63,6 +67,7 @@ export const zh_TW: TranslationMap = {
       language: "語言",
       connectHint: "點擊連接以應用連接更改。",
       trustedProxy: "通過受信任代理身份驗證。",
+      passwordPlaceholder: "系統密碼或共享密碼",
     },
     snapshot: {
       title: "快照",
@@ -94,15 +99,27 @@ export const zh_TW: TranslationMap = {
     auth: {
       required: "此網關需要身份驗證。添加令牌或密碼，然後點擊連接。",
       failed: "身份驗證失敗。請使用 {command} 重新複製令牌化 URL，或更新令牌，然後點擊連接。",
+      tokenizedUrlHint: "取得含 token 的登入連結",
+      setTokenHint: "產生並設定存取令牌",
     },
     pairing: {
       hint: "此裝置需要閘道主機的配對批准。",
       mobileHint:
-        "在手機上？從桌面執行 openclaw dashboard --no-open 複製完整 URL（包括 #token=...）。",
+        "在手機上？從桌面執行 eryuanclaw dashboard --no-open 複製完整 URL（包括 #token=...）。",
     },
     insecure: {
       hint: "此頁面為 HTTP，因此瀏覽器阻止設備標識。請使用 HTTPS (Tailscale Serve) 或在網關主機上打開 {url}。",
       stayHttp: "如果您必須保持 HTTP，請設置 {config} (僅限令牌)。",
+    },
+    links: {
+      devicePairing: "查看文件：裝置配對",
+      devicePairingTitle: "裝置配對說明（新分頁開啟）",
+      controlUiAuth: "查看文件：控制台驗證",
+      controlUiAuthTitle: "控制台驗證說明（新分頁開啟）",
+      tailscaleServe: "查看文件：Tailscale Serve",
+      tailscaleServeTitle: "Tailscale Serve 說明（新分頁開啟）",
+      insecureHttp: "查看文件：HTTP 存取限制",
+      insecureHttpTitle: "HTTP 存取限制說明（新分頁開啟）",
     },
   },
   chat: {
@@ -111,6 +128,52 @@ export const zh_TW: TranslationMap = {
     thinkingToggle: "切換助手思考/工作輸出",
     focusToggle: "切換專注模式 (隱藏側邊欄 + 頁面頁眉)",
     onboardingDisabled: "引導期間禁用",
+    loading: "正在載入聊天記錄…",
+    focusExit: "退出專注模式",
+    newMessages: "新訊息",
+    stop: "停止",
+    newSession: "新會話",
+    send: "傳送",
+    queueAction: "加入佇列",
+    historyNotice: "僅顯示最近 {limit} 條訊息（已隱藏 {hidden} 條）。",
+    compose: {
+      label: "訊息",
+      placeholder: "輸入訊息（Enter 傳送，Shift+Enter 換行，可直接貼上圖片）",
+      placeholderWithImages: "可繼續輸入文字，或繼續貼上圖片…",
+      disconnected: "請先連接網關後再開始聊天…",
+    },
+    queue: {
+      title: "待傳送（{count}）",
+      image: "圖片（{count}）",
+      remove: "移除待傳送訊息",
+    },
+    attachment: {
+      remove: "移除附件",
+    },
+    compaction: {
+      active: "正在壓縮上下文…",
+      complete: "上下文壓縮完成",
+      divider: "上下文壓縮",
+    },
+    fallback: {
+      activeLabel: "降級生效",
+      cleared: "降級恢復",
+      selected: "首選模型",
+      active: "當前模型",
+      previous: "上一降級模型",
+      reason: "原因",
+      attempts: "嘗試記錄",
+    },
+    empty: {
+      title: "你好，我是二元CLAW 👋",
+      subtitle: "我可以協助寫作、摘要、問答與程式輔助，直接輸入需求即可。",
+      tip1: "從一句自然語言開始，不需要提示詞模板。",
+      tip2: "不知道怎麼問？先說「幫我拆解任務」。",
+      tip3: "可直接貼上圖片，我會一起理解上下文。",
+      promptPlan: "幫我做一個今天的工作計畫",
+      promptExplain: "用白話中文解釋這個錯誤",
+      promptWrite: "幫我寫一段專業但簡潔的回覆",
+    },
   },
   languages: {
     en: "English",

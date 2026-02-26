@@ -1,10 +1,10 @@
 {
-  "name": "@openclaw/telegram",
+  "name": "@eryuanclaw/telegram",
   "version": "2026.2.25",
   "private": true,
-  "description": "OpenClaw Telegram channel plugin",
+  "description": "EryuanClaw Telegram channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

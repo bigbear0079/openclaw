@@ -6,7 +6,7 @@ import CryptoKit
 import EventKit
 import Foundation
 import Darwin
-import OpenClawKit
+import EryuanClawKit
 import Network
 import Observation
 import Photos
@@ -753,7 +753,7 @@ final class GatewayConnectionController {
         if manualClientId?.isEmpty == false {
             return manualClientId!
         }
-        return "openclaw-ios"
+        return "eryuanclaw-ios"
     }
 
     private func resolveManualPort(host: String, port: Int, useTLS: Bool) -> Int? {
@@ -783,32 +783,32 @@ final class GatewayConnectionController {
     }
 
     private func currentCaps() -> [String] {
-        var caps = [OpenClawCapability.canvas.rawValue, OpenClawCapability.screen.rawValue]
+        var caps = [EryuanClawCapability.canvas.rawValue, EryuanClawCapability.screen.rawValue]
 
         // Default-on: if the key doesn't exist yet, treat it as enabled.
         let cameraEnabled =
             UserDefaults.standard.object(forKey: "camera.enabled") == nil
                 ? true
                 : UserDefaults.standard.bool(forKey: "camera.enabled")
-        if cameraEnabled { caps.append(OpenClawCapability.camera.rawValue) }
+        if cameraEnabled { caps.append(EryuanClawCapability.camera.rawValue) }
 
         let voiceWakeEnabled = UserDefaults.standard.bool(forKey: VoiceWakePreferences.enabledKey)
-        if voiceWakeEnabled { caps.append(OpenClawCapability.voiceWake.rawValue) }
+        if voiceWakeEnabled { caps.append(EryuanClawCapability.voiceWake.rawValue) }
 
         let locationModeRaw = UserDefaults.standard.string(forKey: "location.enabledMode") ?? "off"
-        let locationMode = OpenClawLocationMode(rawValue: locationModeRaw) ?? .off
-        if locationMode != .off { caps.append(OpenClawCapability.location.rawValue) }
+        let locationMode = EryuanClawLocationMode(rawValue: locationModeRaw) ?? .off
+        if locationMode != .off { caps.append(EryuanClawCapability.location.rawValue) }
 
-        caps.append(OpenClawCapability.device.rawValue)
+        caps.append(EryuanClawCapability.device.rawValue)
         if WatchMessagingService.isSupportedOnDevice() {
-            caps.append(OpenClawCapability.watch.rawValue)
+            caps.append(EryuanClawCapability.watch.rawValue)
         }
-        caps.append(OpenClawCapability.photos.rawValue)
-        caps.append(OpenClawCapability.contacts.rawValue)
-        caps.append(OpenClawCapability.calendar.rawValue)
-        caps.append(OpenClawCapability.reminders.rawValue)
+        caps.append(EryuanClawCapability.photos.rawValue)
+        caps.append(EryuanClawCapability.contacts.rawValue)
+        caps.append(EryuanClawCapability.calendar.rawValue)
+        caps.append(EryuanClawCapability.reminders.rawValue)
         if Self.motionAvailable() {
-            caps.append(OpenClawCapability.motion.rawValue)
+            caps.append(EryuanClawCapability.motion.rawValue)
         }
 
         return caps
@@ -816,58 +816,58 @@ final class GatewayConnectionController {
 
     private func currentCommands() -> [String] {
         var commands: [String] = [
-            OpenClawCanvasCommand.present.rawValue,
-            OpenClawCanvasCommand.hide.rawValue,
-            OpenClawCanvasCommand.navigate.rawValue,
-            OpenClawCanvasCommand.evalJS.rawValue,
-            OpenClawCanvasCommand.snapshot.rawValue,
-            OpenClawCanvasA2UICommand.push.rawValue,
-            OpenClawCanvasA2UICommand.pushJSONL.rawValue,
-            OpenClawCanvasA2UICommand.reset.rawValue,
-            OpenClawScreenCommand.record.rawValue,
-            OpenClawSystemCommand.notify.rawValue,
-            OpenClawChatCommand.push.rawValue,
-            OpenClawTalkCommand.pttStart.rawValue,
-            OpenClawTalkCommand.pttStop.rawValue,
-            OpenClawTalkCommand.pttCancel.rawValue,
-            OpenClawTalkCommand.pttOnce.rawValue,
+            EryuanClawCanvasCommand.present.rawValue,
+            EryuanClawCanvasCommand.hide.rawValue,
+            EryuanClawCanvasCommand.navigate.rawValue,
+            EryuanClawCanvasCommand.evalJS.rawValue,
+            EryuanClawCanvasCommand.snapshot.rawValue,
+            EryuanClawCanvasA2UICommand.push.rawValue,
+            EryuanClawCanvasA2UICommand.pushJSONL.rawValue,
+            EryuanClawCanvasA2UICommand.reset.rawValue,
+            EryuanClawScreenCommand.record.rawValue,
+            EryuanClawSystemCommand.notify.rawValue,
+            EryuanClawChatCommand.push.rawValue,
+            EryuanClawTalkCommand.pttStart.rawValue,
+            EryuanClawTalkCommand.pttStop.rawValue,
+            EryuanClawTalkCommand.pttCancel.rawValue,
+            EryuanClawTalkCommand.pttOnce.rawValue,
         ]
 
         let caps = Set(self.currentCaps())
-        if caps.contains(OpenClawCapability.camera.rawValue) {
-            commands.append(OpenClawCameraCommand.list.rawValue)
-            commands.append(OpenClawCameraCommand.snap.rawValue)
-            commands.append(OpenClawCameraCommand.clip.rawValue)
+        if caps.contains(EryuanClawCapability.camera.rawValue) {
+            commands.append(EryuanClawCameraCommand.list.rawValue)
+            commands.append(EryuanClawCameraCommand.snap.rawValue)
+            commands.append(EryuanClawCameraCommand.clip.rawValue)
         }
-        if caps.contains(OpenClawCapability.location.rawValue) {
-            commands.append(OpenClawLocationCommand.get.rawValue)
+        if caps.contains(EryuanClawCapability.location.rawValue) {
+            commands.append(EryuanClawLocationCommand.get.rawValue)
         }
-        if caps.contains(OpenClawCapability.device.rawValue) {
-            commands.append(OpenClawDeviceCommand.status.rawValue)
-            commands.append(OpenClawDeviceCommand.info.rawValue)
+        if caps.contains(EryuanClawCapability.device.rawValue) {
+            commands.append(EryuanClawDeviceCommand.status.rawValue)
+            commands.append(EryuanClawDeviceCommand.info.rawValue)
         }
-        if caps.contains(OpenClawCapability.watch.rawValue) {
-            commands.append(OpenClawWatchCommand.status.rawValue)
-            commands.append(OpenClawWatchCommand.notify.rawValue)
+        if caps.contains(EryuanClawCapability.watch.rawValue) {
+            commands.append(EryuanClawWatchCommand.status.rawValue)
+            commands.append(EryuanClawWatchCommand.notify.rawValue)
         }
-        if caps.contains(OpenClawCapability.photos.rawValue) {
-            commands.append(OpenClawPhotosCommand.latest.rawValue)
+        if caps.contains(EryuanClawCapability.photos.rawValue) {
+            commands.append(EryuanClawPhotosCommand.latest.rawValue)
         }
-        if caps.contains(OpenClawCapability.contacts.rawValue) {
-            commands.append(OpenClawContactsCommand.search.rawValue)
-            commands.append(OpenClawContactsCommand.add.rawValue)
+        if caps.contains(EryuanClawCapability.contacts.rawValue) {
+            commands.append(EryuanClawContactsCommand.search.rawValue)
+            commands.append(EryuanClawContactsCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.calendar.rawValue) {
-            commands.append(OpenClawCalendarCommand.events.rawValue)
-            commands.append(OpenClawCalendarCommand.add.rawValue)
+        if caps.contains(EryuanClawCapability.calendar.rawValue) {
+            commands.append(EryuanClawCalendarCommand.events.rawValue)
+            commands.append(EryuanClawCalendarCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.reminders.rawValue) {
-            commands.append(OpenClawRemindersCommand.list.rawValue)
-            commands.append(OpenClawRemindersCommand.add.rawValue)
+        if caps.contains(EryuanClawCapability.reminders.rawValue) {
+            commands.append(EryuanClawRemindersCommand.list.rawValue)
+            commands.append(EryuanClawRemindersCommand.add.rawValue)
         }
-        if caps.contains(OpenClawCapability.motion.rawValue) {
-            commands.append(OpenClawMotionCommand.activity.rawValue)
-            commands.append(OpenClawMotionCommand.pedometer.rawValue)
+        if caps.contains(EryuanClawCapability.motion.rawValue) {
+            commands.append(EryuanClawMotionCommand.activity.rawValue)
+            commands.append(EryuanClawMotionCommand.pedometer.rawValue)
         }
 
         return commands

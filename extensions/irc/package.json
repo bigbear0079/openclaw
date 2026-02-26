@@ -1,9 +1,9 @@
 {
-  "name": "@openclaw/irc",
+  "name": "@eryuanclaw/irc",
   "version": "2026.2.25",
-  "description": "OpenClaw IRC channel plugin",
+  "description": "EryuanClaw IRC channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ]

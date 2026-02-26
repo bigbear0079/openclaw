@@ -27,7 +27,7 @@ describe("discord audit", () => {
           },
         },
       },
-    } as unknown as import("../config/config.js").OpenClawConfig;
+    } as unknown as import("../config/config.js").EryuanClawConfig;
 
     const collected = collectDiscordAuditChannelIds({
       cfg,

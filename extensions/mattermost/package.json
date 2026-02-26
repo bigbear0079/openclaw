@@ -1,9 +1,9 @@
 {
-  "name": "@openclaw/mattermost",
+  "name": "@eryuanclaw/mattermost",
   "version": "2026.2.25",
-  "description": "OpenClaw Mattermost channel plugin",
+  "description": "EryuanClaw Mattermost channel plugin",
   "type": "module",
-  "openclaw": {
+  "eryuanclaw": {
     "extensions": [
       "./index.ts"
     ],
@@ -17,7 +17,7 @@
       "order": 65
     },
     "install": {
-      "npmSpec": "@openclaw/mattermost",
+      "npmSpec": "@eryuanclaw/mattermost",
       "localPath": "extensions/mattermost",
       "defaultChoice": "npm"
     }

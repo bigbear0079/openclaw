@@ -1,6 +1,10 @@
 import type { TranslationMap } from "../lib/types.ts";
 
 export const en: TranslationMap = {
+  brand: {
+    title: "EryuanCLAW",
+    subtitle: "Assistant Dashboard",
+  },
   common: {
     version: "Version",
     health: "Health",
@@ -48,7 +52,7 @@ export const en: TranslationMap = {
     skills: "Manage skill availability and API key injection.",
     nodes: "Paired devices, capabilities, and command exposure.",
     chat: "Direct gateway chat session for quick interventions.",
-    config: "Edit ~/.openclaw/openclaw.json safely.",
+    config: "Edit ~/.eryuanclaw/eryuanclaw.json safely.",
     debug: "Gateway snapshots, events, and manual RPC calls.",
     logs: "Live tail of the gateway file logs.",
   },
@@ -63,6 +67,7 @@ export const en: TranslationMap = {
       language: "Language",
       connectHint: "Click Connect to apply connection changes.",
       trustedProxy: "Authenticated via trusted proxy.",
+      passwordPlaceholder: "system or shared password",
     },
     snapshot: {
       title: "Snapshot",
@@ -95,15 +100,27 @@ export const en: TranslationMap = {
       required: "This gateway requires auth. Add a token or password, then click Connect.",
       failed:
         "Auth failed. Re-copy a tokenized URL with {command}, or update the token, then click Connect.",
+      tokenizedUrlHint: "get tokenized login URL",
+      setTokenHint: "generate and set gateway token",
     },
     pairing: {
       hint: "This device needs pairing approval from the gateway host.",
       mobileHint:
-        "On mobile? Copy the full URL (including #token=...) from openclaw dashboard --no-open on your desktop.",
+        "On mobile? Copy the full URL (including #token=...) from eryuanclaw dashboard --no-open on your desktop.",
     },
     insecure: {
       hint: "This page is HTTP, so the browser blocks device identity. Use HTTPS (Tailscale Serve) or open {url} on the gateway host.",
       stayHttp: "If you must stay on HTTP, set {config} (token-only).",
+    },
+    links: {
+      devicePairing: "Docs: Device pairing",
+      devicePairingTitle: "Device pairing docs (opens in new tab)",
+      controlUiAuth: "Docs: Control UI auth",
+      controlUiAuthTitle: "Control UI auth docs (opens in new tab)",
+      tailscaleServe: "Docs: Tailscale Serve",
+      tailscaleServeTitle: "Tailscale Serve docs (opens in new tab)",
+      insecureHttp: "Docs: Insecure HTTP",
+      insecureHttpTitle: "Insecure HTTP docs (opens in new tab)",
     },
   },
   chat: {
@@ -112,6 +129,52 @@ export const en: TranslationMap = {
     thinkingToggle: "Toggle assistant thinking/working output",
     focusToggle: "Toggle focus mode (hide sidebar + page header)",
     onboardingDisabled: "Disabled during onboarding",
+    loading: "Loading chat…",
+    focusExit: "Exit focus mode",
+    newMessages: "New messages",
+    stop: "Stop",
+    newSession: "New session",
+    send: "Send",
+    queueAction: "Queue",
+    historyNotice: "Showing last {limit} messages ({hidden} hidden).",
+    compose: {
+      label: "Message",
+      placeholder: "Message (↩ to send, Shift+↩ for line breaks, paste images)",
+      placeholderWithImages: "Add a message or paste more images...",
+      disconnected: "Connect to the gateway to start chatting…",
+    },
+    queue: {
+      title: "Queued ({count})",
+      image: "Image ({count})",
+      remove: "Remove queued message",
+    },
+    attachment: {
+      remove: "Remove attachment",
+    },
+    compaction: {
+      active: "Compacting context...",
+      complete: "Context compacted",
+      divider: "Compaction",
+    },
+    fallback: {
+      activeLabel: "Fallback active",
+      cleared: "Fallback cleared",
+      selected: "Selected",
+      active: "Active",
+      previous: "Previous fallback",
+      reason: "Reason",
+      attempts: "Attempts",
+    },
+    empty: {
+      title: "Hi, I’m EryuanCLAW 👋",
+      subtitle: "I can help with writing, summaries, Q&A, and coding help. Just type your goal.",
+      tip1: "Start with plain language — no prompt template needed.",
+      tip2: "Not sure what to ask? Try “help me break this task down”.",
+      tip3: "You can paste images and I’ll use them as context.",
+      promptPlan: "Help me plan my work for today",
+      promptExplain: "Explain this error in simple terms",
+      promptWrite: "Draft a professional but concise reply",
+    },
   },
   languages: {
     en: "English",

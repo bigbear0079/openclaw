@@ -1,5 +1,5 @@
 import Foundation
-import OpenClawKit
+import EryuanClawKit
 
 @MainActor
 final class GatewayHealthMonitor {

@@ -1,6 +1,6 @@
-import OpenClawKit
+import EryuanClawKit
 import Testing
-@testable import OpenClaw
+@testable import EryuanClaw
 
 @Suite struct IOSGatewayChatTransportTests {
     @Test func requestsFailFastWhenGatewayNotConnected() async {

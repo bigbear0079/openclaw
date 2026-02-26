@@ -1,6 +1,6 @@
-# @openclaw/voice-call
+# @eryuanclaw/voice-call
 
-Official Voice Call plugin for **OpenClaw**.
+Official Voice Call plugin for **EryuanClaw**.
 
 Providers:
 
@@ -9,15 +9,15 @@ Providers:
 - **Plivo** (Voice API + XML transfer + GetInput speech)
 - **Mock** (dev/no network)
 
-Docs: `https://docs.openclaw.ai/plugins/voice-call`
-Plugin system: `https://docs.openclaw.ai/plugin`
+Docs: `https://docs.eryuanclaw.ai/plugins/voice-call`
+Plugin system: `https://docs.eryuanclaw.ai/plugin`
 
 ## Install (local dev)
 
-### Option A: install via OpenClaw (recommended)
+### Option A: install via EryuanClaw (recommended)
 
 ```bash
-openclaw plugins install @openclaw/voice-call
+eryuanclaw plugins install @eryuanclaw/voice-call
 ```
 
 Restart the Gateway afterwards.
@@ -25,9 +25,9 @@ Restart the Gateway afterwards.
 ### Option B: copy into your global extensions folder (dev)
 
 ```bash
-mkdir -p ~/.openclaw/extensions
-cp -R extensions/voice-call ~/.openclaw/extensions/voice-call
-cd ~/.openclaw/extensions/voice-call && pnpm install
+mkdir -p ~/.eryuanclaw/extensions
+cp -R extensions/voice-call ~/.eryuanclaw/extensions/voice-call
+cd ~/.eryuanclaw/extensions/voice-call && pnpm install
 ```
 
 ## Config
@@ -143,13 +143,13 @@ Notes:
 ## CLI
 
 ```bash
-openclaw voicecall call --to "+15555550123" --message "Hello from OpenClaw"
-openclaw voicecall continue --call-id <id> --message "Any questions?"
-openclaw voicecall speak --call-id <id> --message "One moment"
-openclaw voicecall end --call-id <id>
-openclaw voicecall status --call-id <id>
-openclaw voicecall tail
-openclaw voicecall expose --mode funnel
+eryuanclaw voicecall call --to "+15555550123" --message "Hello from EryuanClaw"
+eryuanclaw voicecall continue --call-id <id> --message "Any questions?"
+eryuanclaw voicecall speak --call-id <id> --message "One moment"
+eryuanclaw voicecall end --call-id <id>
+eryuanclaw voicecall status --call-id <id>
+eryuanclaw voicecall tail
+eryuanclaw voicecall expose --mode funnel
 ```
 
 ## Tool
